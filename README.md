@@ -3,7 +3,8 @@
 - **Student Name**: Thenarasu
 - **Register Number**: 481
 - **Project Name**: MedVision AR
-- **GitHub Pages Target**: https://thenarasu.github.io/MedVision-AR-481/
+- **GitHub Username**: `thenarasu250481-pixel`
+- **GitHub Pages Target**: https://thenarasu250481-pixel.github.io/MedVision-AR-481/
 
 A complete, interactive **Augmented Reality Medical Anatomy Learning Application** built with **Unity 3D (C#)**, **AR Foundation (ARCore)**, **Blender**, and **Three.js WebAR**, designed for final-year engineering students.
 
