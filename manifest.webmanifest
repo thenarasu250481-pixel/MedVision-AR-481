@@ -1,0 +1,17 @@
+{
+  "name": "MedVision AR — Medical Anatomy System",
+  "short_name": "MedVision AR",
+  "description": "Interactive 3D & Webcam AR Medical Anatomy Visualization System by Thenarasu (Reg. No: 481).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#07101d",
+  "theme_color": "#00d2ff",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

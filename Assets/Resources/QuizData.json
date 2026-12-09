@@ -1,0 +1,145 @@
+{
+  "questions": [
+    {
+      "id": "heart_1",
+      "relatedOrgan": 1,
+      "difficulty": 0,
+      "questionText": "Which heart chamber has the thickest muscular wall to pump blood throughout the systemic circulation?",
+      "options": ["Right Atrium", "Right Ventricle", "Left Atrium", "Left Ventricle"],
+      "correctOptionIndex": 3,
+      "explanation": "The left ventricle pumps oxygenated blood through the aorta to the entire body, requiring roughly three times the wall thickness of the right ventricle."
+    },
+    {
+      "id": "heart_2",
+      "relatedOrgan": 1,
+      "difficulty": 1,
+      "questionText": "Where does the natural electrical pacemaker impulse of the heart originate?",
+      "options": ["Purkinje Fibers", "Sinoatrial (SA) Node", "Mitral Valve", "Coronary Sinus"],
+      "correctOptionIndex": 1,
+      "explanation": "The sinoatrial (SA) node in the upper right atrium initiates each cardiac cycle."
+    },
+    {
+      "id": "brain_1",
+      "relatedOrgan": 2,
+      "difficulty": 0,
+      "questionText": "Which part of the brain is primarily responsible for balance, posture, and fine motor coordination?",
+      "options": ["Cerebellum", "Medulla Oblongata", "Corpus Callosum", "Olfactory Bulb"],
+      "correctOptionIndex": 0,
+      "explanation": "The cerebellum coordinates smooth, balanced muscular activity and posture."
+    },
+    {
+      "id": "brain_2",
+      "relatedOrgan": 2,
+      "difficulty": 1,
+      "questionText": "Approximately what percentage of the body's total oxygen and energy does the adult brain consume?",
+      "options": ["About 2%", "About 8%", "About 20%", "About 45%"],
+      "correctOptionIndex": 2,
+      "explanation": "Despite weighing only ~2% of body mass, the brain uses roughly 20% of the body's oxygen and glucose."
+    },
+    {
+      "id": "lungs_1",
+      "relatedOrgan": 3,
+      "difficulty": 0,
+      "questionText": "Why does the left lung have two lobes instead of three like the right lung?",
+      "options": [
+        "To leave space for the stomach",
+        "To accommodate the heart in the cardiac notch",
+        "Because it receives no bronchial air",
+        "To protect the right kidney"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The left lung has two lobes and a cardiac notch to accommodate the apex of the heart."
+    },
+    {
+      "id": "lungs_2",
+      "relatedOrgan": 3,
+      "difficulty": 1,
+      "questionText": "In which microscopic structures of the lungs does oxygen and carbon dioxide gas exchange occur?",
+      "options": ["Tracheal rings", "Pleural membranes", "Alveoli", "Epiglottis"],
+      "correctOptionIndex": 2,
+      "explanation": "Millions of thin-walled alveoli surrounded by pulmonary capillaries perform rapid gas diffusion."
+    },
+    {
+      "id": "liver_1",
+      "relatedOrgan": 4,
+      "difficulty": 0,
+      "questionText": "Which digestive fluid is produced by the liver and stored in the gallbladder to emulsify fats?",
+      "options": ["Pepsin", "Bile", "Insulin", "Amylase"],
+      "correctOptionIndex": 1,
+      "explanation": "Hepatocytes produce bile, which is concentrated in the gallbladder to break down dietary fats."
+    },
+    {
+      "id": "liver_2",
+      "relatedOrgan": 4,
+      "difficulty": 2,
+      "questionText": "Which unique capability distinguishes the liver among human internal solid organs?",
+      "options": [
+        "It pumps blood without valves",
+        "It can regenerate functional tissue after partial loss",
+        "It produces cerebrospinal fluid",
+        "It contains 206 calcified plates"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The liver is the only human visceral organ capable of regenerating lost functional mass."
+    },
+    {
+      "id": "kidneys_1",
+      "relatedOrgan": 5,
+      "difficulty": 0,
+      "questionText": "What is the microscopic functional filtration unit inside each kidney?",
+      "options": ["Nephron", "Neuron", "Alveolus", "Osteon"],
+      "correctOptionIndex": 0,
+      "explanation": "Each kidney contains roughly one million nephrons that filter plasma and regulate water/electrolytes."
+    },
+    {
+      "id": "kidneys_2",
+      "relatedOrgan": 5,
+      "difficulty": 1,
+      "questionText": "Why does the right kidney normally sit slightly lower than the left kidney?",
+      "options": [
+        "Due to the position of the heart",
+        "Due to the large right lobe of the liver above it",
+        "Because of the stomach fundus",
+        "Due to pelvic tilt"
+      ],
+      "correctOptionIndex": 1,
+      "explanation": "The large right lobe of the liver occupies the upper right abdomen, pushing the right kidney slightly lower."
+    },
+    {
+      "id": "stomach_1",
+      "relatedOrgan": 6,
+      "difficulty": 0,
+      "questionText": "What are the expandable internal folds of the stomach lining called?",
+      "options": ["Villi", "Rugae", "Sulci", "Trabeculae"],
+      "correctOptionIndex": 1,
+      "explanation": "Gastric rugae flatten as the stomach fills, allowing it to expand comfortably after meals."
+    },
+    {
+      "id": "stomach_2",
+      "relatedOrgan": 6,
+      "difficulty": 1,
+      "questionText": "Which enzyme activated by stomach hydrochloric acid initiates protein digestion?",
+      "options": ["Pepsin", "Lipase", "Trypsinogen", "Lactase"],
+      "correctOptionIndex": 0,
+      "explanation": "Stomach acid converts pepsinogen into active pepsin, which cleaves dietary proteins."
+    },
+    {
+      "id": "skeleton_1",
+      "relatedOrgan": 7,
+      "difficulty": 0,
+      "questionText": "How many individual bones make up a typical adult human skeleton?",
+      "options": ["186", "206", "242", "300"],
+      "correctOptionIndex": 1,
+      "explanation": "An adult human skeleton has 206 bones divided into axial (80) and appendicular (126) divisions."
+    },
+    {
+      "id": "skeleton_2",
+      "relatedOrgan": 7,
+      "difficulty": 1,
+      "questionText": "Which bone is the longest and strongest bone in the human body?",
+      "options": ["Humerus", "Tibia", "Femur", "Sternum"],
+      "correctOptionIndex": 2,
+      "explanation": "The femur (thigh bone) supports body weight during standing, walking, and running."
+    }
+  ]
+}

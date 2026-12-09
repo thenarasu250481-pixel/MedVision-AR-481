@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MedVision AR — 3D &amp; AR Medical Anatomy System | Thenarasu (Reg. No: 481)</title>
+  <meta name="description" content="MedVision AR: Interactive 3D &amp; Webcam AR Medical Anatomy Visualization System built with Unity 3D, AR Foundation, Blender, and Three.js by Thenarasu (Reg. No: 481)." />
+  <meta name="theme-color" content="#00d2ff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <!-- Top HUD Navigation Bar -->
+  <header class="topbar">
+    <div class="brand" data-nav="home" role="button" tabindex="0">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 21s-7-4.35-9.33-8.33C.9 9.66 2.5 5.5 6.5 4.7c2.1-.42 4.1.5 5.5 2.1 1.4-1.6 3.4-2.52 5.5-2.1 4 .8 5.6 4.96 3.83 7.97C19 16.65 12 21 12 21z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">MEDVISION <span class="accent">AR</span></div>
+        <div class="brand-sub">Developer: Thenarasu &bull; Reg. No: 481</div>
+      </div>
+    </div>
+
+    <nav class="nav-pills" aria-label="Main Navigation">
+      <button class="nav-pill active" data-nav="home">Home</button>
+      <button class="nav-pill" data-nav="dashboard">Body Dashboard</button>
+      <button class="nav-pill" data-nav="organs">Organs</button>
+      <button class="nav-pill" data-nav="viewer">3D Viewer</button>
+      <button class="nav-pill" data-nav="ar">Webcam AR</button>
+      <button class="nav-pill" data-nav="info">Organ Info</button>
+      <button class="nav-pill" data-nav="quiz">Quiz</button>
+      <button class="nav-pill" data-nav="docs">Project &amp; Docs</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <button id="global-voice-stop" class="btn-ghost hidden" title="Stop Voice Narration">Stop Voice</button>
+      <button class="btn-ar-quick" data-nav="ar">Launch AR</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- 1. PROFESSIONAL HOMEPAGE -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="badge-pill">FINAL-YEAR ENGINEERING PROJECT &bull; UNITY 3D + AR FOUNDATION + WEBAR</div>
+          <h1>Explore Human Anatomy in <span class="gradient-text">Interactive 3D &amp; AR</span></h1>
+          <p class="hero-lead">
+            <strong>MedVision AR</strong> is an AR-Based Medical Anatomy Visualization System enabling students to
+            inspect the complete human body and seven detailed internal organs in real-time 3D, place models into
+            their environment via Augmented Reality, listen to voice-guided explanations, and test knowledge with interactive quizzes.
+          </p>
+
+          <div class="student-banner glass-card">
+            <div class="student-meta-item">
+              <span class="meta-k">Student</span>
+              <span class="meta-v">Thenarasu</span>
+            </div>
+            <div class="student-meta-item">
+              <span class="meta-k">Register No.</span>
+              <span class="meta-v">481</span>
+            </div>
+            <div class="student-meta-item">
+              <span class="meta-k">Unity Engine</span>
+              <span class="meta-v">2022.3.45f1 LTS</span>
+            </div>
+            <div class="student-meta-item">
+              <span class="meta-k">GitHub Pages</span>
+              <a class="meta-link" href="https://thenarasu.github.io/MedVision-AR-481/" target="_blank" rel="noopener noreferrer">MedVision-AR-481</a>
+            </div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" data-nav="dashboard">Open Human Anatomy Dashboard</button>
+            <button class="btn-secondary" data-nav="ar">Start Live Webcam AR</button>
+            <button class="btn-outline" data-nav="quiz">Take Anatomy Quiz</button>
+            <button class="btn-outline" data-nav="docs">Project Architecture</button>
+          </div>
+
+          <div class="stats-strip">
+            <div class="stat-card">
+              <div class="stat-value">8</div>
+              <div class="stat-label">3D Anatomy Models</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">ARCore</div>
+              <div class="stat-label">Unity + WebAR Ready</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value">TTS</div>
+              <div class="stat-label">Voice Explanations</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="home-best-quiz">14 Qs</div>
+              <div class="stat-label">Interactive Quiz</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-stage-card glass-card">
+          <div class="stage-card-header">
+            <span class="pulse-dot"></span>
+            <span>Live 3D Preview &mdash; Complete Human Anatomy</span>
+          </div>
+          <div id="home-preview-canvas" class="three-stage small-stage"></div>
+          <div class="stage-card-footer">
+            <span>Drag to orbit &bull; Scroll to zoom</span>
+            <button class="btn-mini" data-nav="viewer">Full 3D Studio &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Highlights -->
+      <div class="section-header">
+        <h2>System Technology Stack</h2>
+        <button class="btn-link" data-nav="docs">Inspect Unity Project &rarr;</button>
+      </div>
+      <div class="tech-grid">
+        <div class="glass-card tech-card">
+          <span class="mini-tag">FRONTEND &amp; ENGINE</span>
+          <h3>Unity 2022.3.45f1 LTS</h3>
+          <p class="muted-text">C# modular architecture with Universal Render Pipeline (14.0.11), TextMeshPro (3.0.9), and automated Editor build setup.</p>
+        </div>
+        <div class="glass-card tech-card">
+          <span class="mini-tag">AUGMENTED REALITY</span>
+          <h3>AR Foundation 5.1.5 + ARCore</h3>
+          <p class="muted-text">Plane detection, raycast reticle placement, pinch-to-scale, twist-to-rotate, and elevation controls on Android + WebAR.</p>
+        </div>
+        <div class="glass-card tech-card">
+          <span class="mini-tag">3D MODELING</span>
+          <h3>Blender + Procedural 3D</h3>
+          <p class="muted-text">Python Blender exporter (generate_anatomy_models.py) paired with runtime Three.js &amp; Unity procedural mesh builders.</p>
+        </div>
+        <div class="glass-card tech-card">
+          <span class="mini-tag">LEARNING &amp; VOICE</span>
+          <h3>Native TTS &amp; Quiz Lab</h3>
+          <p class="muted-text">Android TextToSpeech + Browser Web Speech API with speed control and a 14-question organ-filtered medical quiz.</p>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h2>Core Anatomical Modules</h2>
+        <button class="btn-link" data-nav="organs">View All Modules &rarr;</button>
+      </div>
+      <div id="home-organ-grid" class="organ-quick-grid"></div>
+    </section>
+
+    <!-- 2. HUMAN ANATOMY DASHBOARD -->
+    <section id="screen-dashboard" class="screen">
+      <div class="dashboard-layout">
+        <div class="dashboard-canvas-panel glass-card">
+          <div class="panel-toolbar">
+            <div>
+              <h2>Complete 3D Human Body Dashboard</h2>
+              <p class="muted-text" id="dash-tip">Drag to orbit &bull; Scroll to zoom &bull; Click any internal organ on the 3D body</p>
+            </div>
+            <div class="toolbar-btns">
+              <button id="dash-toggle-shell" class="btn-chip active">X-Ray Body Shell</button>
+              <button id="dash-toggle-explode" class="btn-chip">Exploded View</button>
+              <button id="dash-reset-cam" class="btn-chip">Reset View</button>
+            </div>
+          </div>
+          <div id="dashboard-canvas" class="three-stage tall-stage"></div>
+        </div>
+
+        <aside class="dashboard-sidebar glass-card">
+          <div class="sidebar-badge" id="dash-organ-system">COMPLETE BODY</div>
+          <h3 id="dash-organ-name">Complete Human Body</h3>
+          <div class="latin-sub" id="dash-organ-latin">Corpus Humanum</div>
+          <p id="dash-organ-summary" class="sidebar-desc"></p>
+
+          <div class="sidebar-section-title">Select Internal Organ</div>
+          <div id="dash-organ-pills" class="organ-pill-list"></div>
+
+          <div class="sidebar-actions">
+            <button id="dash-open-3d" class="btn-primary full-width">Inspect in 3D Viewer</button>
+            <button id="dash-open-ar" class="btn-secondary full-width">Place in Webcam AR</button>
+            <div class="two-col-btns">
+              <button id="dash-voice-btn" class="btn-purple">Voice Guide</button>
+              <button id="dash-info-btn" class="btn-outline">Full Details</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. ORGAN SELECTION SCREEN -->
+    <section id="screen-organs" class="screen">
+      <div class="screen-head">
+        <div>
+          <h2>Organ Selection Library</h2>
+          <p class="muted-text">Browse the complete human body and all 7 individual anatomical organs</p>
+        </div>
+        <div class="search-wrap">
+          <input id="organ-search-input" type="search" placeholder="Search organ or system (e.g. Heart, Nervous, Digestive)..." />
+        </div>
+      </div>
+
+      <div id="system-filter-bar" class="filter-bar"></div>
+      <div id="organ-library-grid" class="organ-library-grid"></div>
+    </section>
+
+    <!-- 4. 3D ANATOMY VIEWER -->
+    <section id="screen-viewer" class="screen">
+      <div class="viewer-layout">
+        <div class="viewer-main glass-card">
+          <div class="panel-toolbar">
+            <div>
+              <span class="mini-tag" id="viewer-system-tag">CARDIOVASCULAR</span>
+              <h2 id="viewer-title">Heart <span class="latin-inline">(Cor)</span></h2>
+            </div>
+            <div class="toolbar-btns">
+              <button id="viewer-autospin" class="btn-chip active">Auto-Spin: ON</button>
+              <button id="viewer-wireframe" class="btn-chip">Wireframe</button>
+              <button id="viewer-shell-btn" class="btn-chip hidden">X-Ray Shell</button>
+              <button id="viewer-reset" class="btn-chip">Reset</button>
+            </div>
+          </div>
+
+          <div id="viewer-canvas" class="three-stage tall-stage"></div>
+
+          <div class="viewer-controls-bar">
+            <div class="control-group">
+              <span class="control-label">Rotate</span>
+              <button class="ctrl-btn" id="v-rot-left" title="Rotate Left">&larr;</button>
+              <button class="ctrl-btn" id="v-rot-right" title="Rotate Right">&rarr;</button>
+              <button class="ctrl-btn" id="v-rot-up" title="Tilt Up">&uarr;</button>
+              <button class="ctrl-btn" id="v-rot-down" title="Tilt Down">&darr;</button>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Zoom</span>
+              <button class="ctrl-btn" id="v-zoom-in">+</button>
+              <button class="ctrl-btn" id="v-zoom-out">&minus;</button>
+            </div>
+            <div class="control-group">
+              <span class="control-label">Move</span>
+              <button class="ctrl-btn" id="v-pan-left">&larr;</button>
+              <button class="ctrl-btn" id="v-pan-right">&rarr;</button>
+              <button class="ctrl-btn" id="v-pan-up">&uarr;</button>
+              <button class="ctrl-btn" id="v-pan-down">&darr;</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="viewer-sidebar glass-card">
+          <div class="organ-switcher-wrap">
+            <label for="viewer-organ-select" class="sidebar-section-title">Switch Organ</label>
+            <select id="viewer-organ-select" class="modern-select"></select>
+          </div>
+
+          <div class="voice-card">
+            <div class="voice-header">
+              <span>Voice Explanation</span>
+              <div class="waveform" id="viewer-waveform">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="voice-controls">
+              <button id="viewer-voice-play" class="btn-purple full-width">Play Voice Guide</button>
+              <select id="viewer-voice-rate" class="rate-select" title="Speech Speed">
+                <option value="0.85">0.85x</option>
+                <option value="1" selected>1.0x</option>
+                <option value="1.25">1.25x</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="info-mini-block">
+            <h4>Primary Function</h4>
+            <p id="viewer-function"></p>
+          </div>
+
+          <div class="info-mini-block">
+            <h4>Anatomical Structure</h4>
+            <p id="viewer-structure"></p>
+          </div>
+
+          <div class="sidebar-actions">
+            <button id="viewer-go-ar" class="btn-secondary full-width">Place in Webcam AR</button>
+            <div class="two-col-btns">
+              <button id="viewer-go-info" class="btn-outline">Full Info Page</button>
+              <button id="viewer-go-quiz" class="btn-amber">Organ Quiz</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. WEBCAM AR VISUALIZATION -->
+    <section id="screen-ar" class="screen">
+      <div class="ar-container glass-card">
+        <div class="ar-hud-top">
+          <div class="ar-status-group">
+            <span class="ar-live-dot" id="ar-live-dot"></span>
+            <div>
+              <h2 id="ar-title">AR Camera &mdash; Heart</h2>
+              <p id="ar-status-text" class="muted-text">Click "Enable Webcam AR" or click anywhere on the viewport to place the 3D organ.</p>
+            </div>
+          </div>
+          <div class="ar-top-btns">
+            <button id="ar-start-cam" class="btn-primary">Enable Webcam AR</button>
+            <button id="ar-sim-mode" class="btn-chip">Desk Backdrop Mode</button>
+            <button id="ar-snapshot" class="btn-chip">Capture Snapshot</button>
+          </div>
+        </div>
+
+        <div class="ar-viewport" id="ar-viewport">
+          <video id="ar-video" autoplay playsinline muted></video>
+          <div id="ar-sim-backdrop" class="ar-sim-backdrop">
+            <div class="ar-grid-floor"></div>
+          </div>
+          <div id="ar-canvas" class="ar-webgl-layer"></div>
+          <div id="ar-reticle" class="ar-reticle">
+            <div class="reticle-ring"></div>
+            <span>Click or Tap to Place 3D Organ Here</span>
+          </div>
+        </div>
+
+        <div class="ar-hud-bottom">
+          <div class="ar-organ-strip" id="ar-organ-strip"></div>
+
+          <div class="ar-manip-bar">
+            <div class="slider-control">
+              <label for="ar-scale-slider">Scale</label>
+              <input id="ar-scale-slider" type="range" min="0.4" max="2.4" step="0.05" value="1.0" />
+            </div>
+            <div class="slider-control">
+              <label for="ar-elev-slider">Height</label>
+              <input id="ar-elev-slider" type="range" min="-0.8" max="1.0" step="0.05" value="0" />
+            </div>
+            <div class="ar-btn-cluster">
+              <button id="ar-rot-l" class="btn-chip">Rot -30&deg;</button>
+              <button id="ar-rot-r" class="btn-chip">Rot +30&deg;</button>
+              <button id="ar-voice-btn" class="btn-purple">Voice Guide</button>
+              <button id="ar-reset-place" class="btn-coral">Re-Place</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ORGAN INFORMATION PAGE -->
+    <section id="screen-info" class="screen">
+      <div class="info-page-layout">
+        <div class="info-hero glass-card">
+          <div>
+            <span class="mini-tag" id="info-system-badge">CARDIOVASCULAR SYSTEM</span>
+            <h2 id="info-organ-title">Heart</h2>
+            <div class="latin-sub" id="info-latin-name">Anatomical Name: Cor</div>
+          </div>
+          <div class="info-hero-actions">
+            <select id="info-organ-select" class="modern-select"></select>
+            <button id="info-open-3d" class="btn-primary">Inspect 3D</button>
+            <button id="info-open-ar" class="btn-secondary">Open AR</button>
+          </div>
+        </div>
+
+        <div class="voice-banner glass-card">
+          <div class="voice-banner-left">
+            <div class="voice-title-row">
+              <h3>Voice-Based Explanation</h3>
+              <div class="waveform" id="info-waveform">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <p id="info-voice-script" class="voice-script-box"></p>
+          </div>
+          <div class="voice-banner-controls">
+            <button id="info-voice-toggle" class="btn-purple">Play Voice Explanation</button>
+            <div class="speed-pills">
+              <button class="speed-btn" data-rate="0.85">0.85x</button>
+              <button class="speed-btn active" data-rate="1">1.0x</button>
+              <button class="speed-btn" data-rate="1.25">1.25x</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="glass-card info-card">
+            <h3 class="cyan">Physiological Function</h3>
+            <p id="info-function-text"></p>
+          </article>
+          <article class="glass-card info-card">
+            <h3 class="teal">Anatomical Structure</h3>
+            <p id="info-structure-text"></p>
+          </article>
+          <article class="glass-card info-card">
+            <h3 class="amber">Detailed Medical Description</h3>
+            <p id="info-description-text"></p>
+          </article>
+          <article class="glass-card info-card">
+            <h3 class="purple">Key Academic &amp; Clinical Facts</h3>
+            <ul id="info-facts-list" class="facts-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE QUIZ MODULE -->
+    <section id="screen-quiz" class="screen">
+      <div class="quiz-layout">
+        <div class="quiz-topic-bar glass-card">
+          <div>
+            <h2>Interactive Anatomy Quiz</h2>
+            <p class="muted-text">Filter by organ or challenge yourself across all human anatomy systems</p>
+          </div>
+          <div id="quiz-topic-pills" class="filter-bar"></div>
+        </div>
+
+        <div id="quiz-active-card" class="quiz-card glass-card">
+          <div class="quiz-meta">
+            <span id="quiz-progress" class="mini-tag">Question 1 / 14</span>
+            <div class="quiz-scores">
+              <span id="quiz-score-badge" class="score-pill">Score: 0</span>
+              <span id="quiz-streak-badge" class="streak-pill">Streak: 0</span>
+            </div>
+          </div>
+
+          <div class="quiz-organ-label" id="quiz-category-label">HEART &bull; EASY</div>
+          <h3 id="quiz-question-text" class="quiz-question"></h3>
+
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+
+          <div class="quiz-footer">
+            <button id="quiz-speak-btn" class="btn-purple">Read Question Aloud</button>
+            <button id="quiz-next-btn" class="btn-primary" disabled>Next Question &rarr;</button>
+          </div>
+        </div>
+
+        <div id="quiz-summary-card" class="quiz-summary glass-card hidden">
+          <div class="badge-pill">QUIZ COMPLETED</div>
+          <h2 id="quiz-summary-score">0 / 0 (0%)</h2>
+          <p id="quiz-summary-msg" class="hero-lead"></p>
+          <div class="hero-cta-row">
+            <button id="quiz-retry-btn" class="btn-primary">Retake Current Topic</button>
+            <button id="quiz-all-btn" class="btn-secondary">Try All Organs</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. PROJECT ARCHITECTURE & UNITY INSPECTOR -->
+    <section id="screen-docs" class="screen">
+      <div class="docs-layout">
+        <div class="glass-card docs-hero">
+          <div>
+            <span class="mini-tag">ENGINEERING PROJECT SPECIFICATION</span>
+            <h2>MedVision AR &mdash; Unity 3D, AR Foundation &amp; WebAR Architecture</h2>
+            <p class="muted-text">
+              Submitted by <strong>Thenarasu</strong> (Register Number: <strong>481</strong>) &bull;
+              Unity <strong>2022.3.45f1 LTS</strong> &bull; Android Package: <code>com.medvision.ar.anatomy</code>
+            </p>
+          </div>
+          <div class="docs-badges">
+            <span class="score-pill">IL2CPP + ARM64</span>
+            <span class="streak-pill">API Level 24+</span>
+          </div>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="glass-card info-card">
+            <h3 class="cyan">Verified Unity Packages (manifest.json)</h3>
+            <ul class="facts-list">
+              <li><code>com.unity.xr.arfoundation</code>: <strong>5.1.5</strong> (Plane detection &amp; raycasting)</li>
+              <li><code>com.unity.xr.arcore</code>: <strong>5.1.5</strong> (Google ARCore Android backend)</li>
+              <li><code>com.unity.xr.management</code>: <strong>4.4.1</strong> (XR Loader lifecycle)</li>
+              <li><code>com.unity.render-pipelines.universal</code>: <strong>14.0.11</strong> (URP Lit shading)</li>
+              <li><code>com.unity.textmeshpro</code>: <strong>3.0.9</strong> &amp; <code>com.unity.inputsystem</code>: <strong>1.8.2</strong></li>
+            </ul>
+          </article>
+
+          <article class="glass-card info-card">
+            <h3 class="teal">Scenes &amp; Android Configuration</h3>
+            <ul class="facts-list">
+              <li><strong>Assets/Scenes/MainApp.unity</strong> &mdash; Home, Dashboard, Organ Library, 3D Viewer, Organ Info &amp; Quiz</li>
+              <li><strong>Assets/Scenes/ARAnatomyScene.unity</strong> &mdash; ARSession, XROrigin, ARRaycastManager &amp; ARPlaneManager</li>
+              <li><strong>AndroidManifest.xml</strong> &mdash; <code>android.permission.CAMERA</code> + <code>com.google.ar.core</code></li>
+              <li><strong>AndroidCLIBuilder.cs</strong> &mdash; Automated APK build to <code>MedVision_AR.apk</code></li>
+            </ul>
+          </article>
+
+          <article class="glass-card info-card">
+            <h3 class="amber">C# Source Modules (Assets/Scripts/)</h3>
+            <ul class="facts-list">
+              <li><strong>Data:</strong> <code>OrganData.cs</code>, <code>AnatomyCatalog.cs</code>, <code>QuizModels.cs</code></li>
+              <li><strong>3D &amp; Procedural:</strong> <code>ProceduralAnatomyFactory.cs</code>, <code>Anatomy3DViewerController.cs</code>, <code>OrganSelectable.cs</code></li>
+              <li><strong>AR &amp; Audio:</strong> <code>ARAnatomyManager.cs</code>, <code>VoiceNarrationManager.cs</code> (Android TTS JNI)</li>
+              <li><strong>UI &amp; Editor:</strong> <code>AppManager.cs</code>, <code>ARSceneUIController.cs</code>, <code>QuizController.cs</code>, <code>AnatomyProjectSetup.cs</code></li>
+            </ul>
+          </article>
+
+          <article class="glass-card info-card">
+            <h3 class="purple">Blender 3D Pipeline &amp; Academic Viva Flow</h3>
+            <ul class="facts-list">
+              <li><strong>BlenderScripts/generate_anatomy_models.py</strong> exports subdivided <code>.fbx</code> meshes into <code>Assets/Resources/Models/</code></li>
+              <li><strong>Fallback Safety:</strong> Procedural mesh builders work in both Unity and Three.js even without external FBX files</li>
+              <li><strong>Viva Demo:</strong> Home &rarr; Body Dashboard (X-Ray &amp; Exploded View) &rarr; 3D Heart Pulse &rarr; Voice Guide &rarr; AR Placement &rarr; Quiz</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>MedVision AR</strong> &mdash; AR-Based Medical Anatomy Visualization System</span>
+    <span>Developer: <strong>Thenarasu</strong> (Reg. No: <strong>481</strong>) &bull; Unity 2022.3 LTS + AR Foundation + Three.js</span>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
